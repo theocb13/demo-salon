@@ -5,10 +5,14 @@ export const salon = {
   name: "Maison Sève",
   tagline: "Coiffure & couleur",
   city: "Toulon",
-  address: "Adresse fictive — centre-ville, Toulon",
-  phone: "04 00 00 00 00",
-  phoneHref: "tel:+33400000000",
+  street: "12 rue de l'Exemple",
+  postalCode: "83000",
+  address: "12 rue de l'Exemple, 83000 Toulon",
+  phone: "01 23 45 67 89",
+  phoneHref: "tel:+33123456789",
   email: "contact@exemple.fr",
+  founded: 2014,
+  url: "https://demo-salon-pearl.vercel.app",
 };
 
 // Photos libres de droits — Licence Unsplash (usage commercial autorisé, crédit apprécié).
@@ -62,6 +66,36 @@ export const photos = {
     alt: "Fauteuil de coiffure près de la vitrine",
     credit: "Joshua Lawrence",
     page: "https://unsplash.com/photos/cSb1Bm5ZAxk",
+  },
+  equipeClemence: {
+    src: u("photo-1559599101-f09722fb4948"),
+    alt: "Coiffeuse souriante, ciseaux à la main",
+    credit: "Adam Winger",
+    page: "https://unsplash.com/photos/trois-femmes-tenant-des-ciseaux-et-une-brosse-fI-TKWjKYls",
+  },
+  equipeHugo: {
+    src: u("photo-1553521041-d168abd31de3"),
+    alt: "Coiffeur barbu tenant une paire de ciseaux",
+    credit: "Eugene Chystiakov",
+    page: "https://unsplash.com/photos/photo-de-mise-au-point-superficielle-dun-homme-tenant-des-ciseaux-taZSJ6xmt48",
+  },
+  equipeKarim: {
+    src: u("photo-1599351431202-1e0f0137899a"),
+    alt: "Barbier taillant une barbe au rasoir droit",
+    credit: "Agustin Fernandez",
+    page: "https://unsplash.com/photos/barbier-coupe-les-cheveux-au-rasoir-droit-1Pmp9uxK8X8",
+  },
+  miroirs: {
+    src: u("photo-1600948836101-f9ffda59d250"),
+    alt: "Fauteuils noirs face à des miroirs ronds",
+    credit: "Greg Trowman",
+    page: "https://unsplash.com/photos/fauteuils-de-salon-avec-miroirs-et-produits-jsuWg7IXx1k",
+  },
+  brushing: {
+    src: u("photo-1580618672591-eb180b1a973f"),
+    alt: "Brushing à la brosse ronde et au sèche-cheveux",
+    credit: "Adam Winger",
+    page: "https://unsplash.com/photos/coiffeur-seche-les-cheveux-dun-client-FkAZqQJTbXM",
   },
   rasoir: {
     src: u("photo-1634484144058-fbe30f770ca1"),
@@ -134,6 +168,19 @@ export const categories: ServiceCategory[] = [
 ];
 
 export const allServices = categories.flatMap((c) => c.services);
+
+export const team = [
+  { name: "Clémence", role: "Fondatrice · coupe femme", text: "Douze ans de métier, formée à Paris. Spécialiste des coupes faciles à coiffer au quotidien.", photo: "equipeClemence" as const },
+  { name: "Hugo", role: "Coloriste", text: "Balayages naturels et couleurs végétales. Il ne jure que par le diagnostic avant chaque couleur.", photo: "equipeHugo" as const },
+  { name: "Karim", role: "Barbier", text: "Dégradés nets, tailles de barbe au rasoir et serviette chaude, comme à l'ancienne.", photo: "equipeKarim" as const },
+];
+
+// Avis fictifs, pour la démonstration.
+export const reviews = [
+  { name: "Camille R.", text: "Enfin un salon où l'on prend le temps de m'écouter. Mon balayage est exactement ce que je voulais, et il vieillit très bien.", service: "Balayage naturel" },
+  { name: "Julien M.", text: "Karim est un orfèvre de la barbe. Réservation en ligne en 30 secondes, zéro attente sur place.", service: "Coupe + barbe" },
+  { name: "Sophie L.", text: "Ambiance calme, produits qui sentent bon, conseils utiles pour coiffer à la maison. Je ne vais plus ailleurs.", service: "Coupe & brushing" },
+];
 
 // 0 = dimanche … 6 = samedi. null = fermé.
 export const openingHours: { day: string; dow: number; hours: [string, string] | null }[] = [
