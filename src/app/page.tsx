@@ -53,7 +53,7 @@ const jsonLd = {
 
 function Stars() {
   return (
-    <span className="flex gap-0.5 text-clay" aria-label="5 étoiles sur 5">
+    <span role="img" className="flex gap-0.5 text-clay" aria-label="5 étoiles sur 5">
       {Array.from({ length: 5 }, (_, i) => (
         <svg key={i} aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
           <path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" />
@@ -75,7 +75,7 @@ export default function Home() {
         <section className="relative isolate flex min-h-[100svh] items-end overflow-hidden bg-ink text-cream">
           <Image src={photos.interieur.src} alt="" fill priority sizes="100vw" className="-z-10 object-cover" />
           <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/55 to-ink/25" aria-hidden="true" />
-          <div className="mx-auto w-full max-w-7xl px-5 pt-36 pb-10 md:px-8 md:pb-14">
+          <div className="mx-auto w-full max-w-7xl px-5 pt-28 pb-12 md:px-8 md:pt-36 md:pb-14">
             <div className="flex max-w-4xl flex-col gap-7">
               <div>
                 <OpenStatus tone="dark" />
@@ -96,7 +96,7 @@ export default function Home() {
                 </a>
               </div>
             </div>
-            <dl className="mt-14 grid grid-cols-2 gap-6 border-t border-cream/20 pt-6 text-sm md:grid-cols-4">
+            <dl className="mt-14 hidden grid-cols-4 gap-6 border-t border-cream/20 pt-6 text-sm md:grid">
               <div><dt className="text-cream/70">Diagnostic</dt><dd className="mt-1 font-semibold">Offert à chaque visite</dd></div>
               <div><dt className="text-cream/70">Produits</dt><dd className="mt-1 font-semibold">Vegan, sans sulfates</dd></div>
               <div><dt className="text-cream/70">Adresse</dt><dd className="mt-1 font-semibold">Centre-ville, {salon.city}</dd></div>
@@ -321,7 +321,7 @@ export default function Home() {
           <div className="flex flex-col gap-4">
             <p className="font-display text-3xl font-medium">{salon.name}</p>
             <p className="max-w-xs text-cream/70">Coiffure, couleur et soins dans le centre de {salon.city}. Diagnostic offert, produits responsables.</p>
-            <div className="flex gap-3" aria-label="Réseaux sociaux (démo)">
+            <div role="group" className="flex gap-3" aria-label="Réseaux sociaux (démo)">
               {[
                 { n: "Instagram", d: "M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4Zm5 5a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm5.5-1.5h.01" },
                 { n: "Facebook", d: "M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V9H6.5v3.5H9V21h3.5v-8.5h2.7l.5-3.5h-3.2V6.8c0-.5.4-.8.8-.8H15Z" },
