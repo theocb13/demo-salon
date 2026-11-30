@@ -4,6 +4,8 @@ Site vitrine pour un salon de coiffure, avec prise de rendez-vous en ligne.
 
 **[Voir le site en ligne](https://demo-salon-pearl.vercel.app)**
 
+![Aperçu du site](docs/apercu.png)
+
 > Site de démonstration : « Maison Sève » est une entreprise fictive. L'adresse et le téléphone sont faux, et aucun rendez-vous n'est réellement enregistré.
 
 ## Fonctionnalités
