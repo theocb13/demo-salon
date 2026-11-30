@@ -1,9 +1,25 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/inter";
-import "@fontsource-variable/fraunces";
-import "@fontsource-variable/fraunces/wght-italic.css";
+import localFont from "next/font/local";
 import "./globals.css";
 import { photos, salon } from "@/lib/data";
+
+// Polices auto-hébergées et préchargées, avec une police de secours aux mêmes dimensions (pas de décalage au chargement).
+const inter = localFont({
+  src: "../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
+  variable: "--font-inter",
+  weight: "100 900",
+  display: "swap",
+});
+const fraunces = localFont({
+  src: [
+    { path: "../../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2", style: "normal" },
+    { path: "../../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-wght-italic.woff2", style: "italic" },
+  ],
+  variable: "--font-fraunces",
+  weight: "100 900",
+  display: "swap",
+  fallback: ["Georgia", "serif"],
+});
 
 const title = "Maison Sève — Salon de coiffure à Toulon (site de démonstration)";
 const description =
@@ -36,7 +52,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="fr" className="antialiased">
+    <html lang="fr" className={`${inter.variable} ${fraunces.variable} antialiased`}>
       <body className="min-h-screen">{children}</body>
     </html>
   );
