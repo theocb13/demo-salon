@@ -36,7 +36,7 @@ export default function RitualIndex() {
               setCat(c.id);
               setOpenId(null);
             }}
-            className={`display flex min-h-11 items-baseline gap-2 text-3xl transition-colors md:text-5xl ${cat === c.id ? "italic" : "text-jet/35 hover:text-jet"}`}
+            className={`display flex min-h-11 items-baseline gap-2 text-3xl transition-colors md:text-5xl ${cat === c.id ? "italic" : "text-jet/55 hover:text-jet"}`}
           >
             <sup className="kicker font-sans not-italic">{String(i + 1).padStart(2, "0")}</sup>
             {c.label}
@@ -62,7 +62,8 @@ export default function RitualIndex() {
             <Image src={photo.src} alt="" fill sizes="220px" className="object-cover" />
           </div>
 
-          <ul id="rituels-liste" role="tabpanel" className="border-t border-jet">
+          <div id="rituels-liste" role="tabpanel">
+          <ul className="border-t border-jet">
             {current.services.map((s, i) => {
               const isOpen = openId === s.id;
               return (
@@ -101,6 +102,7 @@ export default function RitualIndex() {
               );
             })}
           </ul>
+          </div>
           <p className="mt-5 text-sm text-graphite">Le prix affiché est le prix payé. Paiement sur place, carte ou espèces.</p>
         </div>
       </div>

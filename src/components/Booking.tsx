@@ -140,7 +140,7 @@ export default function Booking() {
           const active = n === step;
           const passed = n < step;
           return (
-            <li key={label} className={`border-jet px-3 py-3 md:px-5 md:py-4 ${i ? "border-l" : ""} ${active ? "bg-jet text-bone" : passed ? "text-jet" : "text-graphite/70"}`} aria-current={active ? "step" : undefined}>
+            <li key={label} className={`border-jet px-3 py-3 md:px-5 md:py-4 ${i ? "border-l" : ""} ${active ? "bg-jet text-bone" : passed ? "text-jet" : "text-graphite"}`} aria-current={active ? "step" : undefined}>
               <span className="kicker block">{String(n).padStart(2, "0")}</span>
               <span className="mt-1 hidden text-sm font-medium sm:block">{label}</span>
             </li>
