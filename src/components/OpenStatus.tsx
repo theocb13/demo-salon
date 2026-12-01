@@ -18,28 +18,21 @@ function nextOpening(dow: number, minutes: number) {
   return null;
 }
 
-export default function OpenStatus({ tone = "light" }: { tone?: "light" | "dark" }) {
+export default function OpenStatus() {
   const now = useParisNow();
-  const base =
-    tone === "dark"
-      ? "bg-cream/95 text-ink"
-      : "bg-white text-ink border border-ink/10";
-
-  if (!now) {
-    return <span className={`inline-flex w-fit min-h-9 items-center rounded-full px-4 py-2 text-sm font-semibold ${base}`}>Horaires ci-dessous</span>;
-  }
+  if (!now) return <span className="kicker">Horaires ci-dessous</span>;
 
   const today = openingHours.find((o) => o.dow === now.dow)?.hours;
   const isOpen = !!today && now.minutes >= toMin(today[0]) && now.minutes < toMin(today[1]);
   const closingSoon = isOpen && toMin(today![1]) - now.minutes <= 30;
 
   return (
-    <span role="status" className={`inline-flex w-fit min-h-9 items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold ${base}`}>
-      <span aria-hidden="true" className={`h-2.5 w-2.5 rounded-full ${isOpen ? (closingSoon ? "bg-amber-500" : "bg-green-600") : "bg-red-600"}`} />
+    <span role="status" className="kicker inline-flex items-center gap-2">
+      <span aria-hidden="true" className={`h-2 w-2 rounded-full ${isOpen ? (closingSoon ? "bg-amber-500" : "bg-green-600") : "bg-vermillon"}`} />
       {isOpen
         ? closingSoon
           ? `Ferme bientôt · jusqu'à ${fmtTime(today![1])}`
-          : `Ouvert maintenant · jusqu'à ${fmtTime(today![1])}`
+          : `Ouvert · jusqu'à ${fmtTime(today![1])}`
         : `Fermé · ouvre ${nextOpening(now.dow, now.minutes)}`}
     </span>
   );

@@ -110,6 +110,7 @@ export type Service = {
   name: string;
   duration: number; // minutes
   price: number; // euros
+  includes: string;
   note?: string;
 };
 
@@ -128,9 +129,9 @@ export const categories: ServiceCategory[] = [
     intro: "Coupes sur mesure, pensées pour votre visage et votre quotidien.",
     photo: "coupeFemme",
     services: [
-      { id: "f-coupe", name: "Coupe & brushing", duration: 60, price: 48 },
-      { id: "f-brushing", name: "Brushing seul", duration: 30, price: 28 },
-      { id: "f-chignon", name: "Chignon & coiffure d'événement", duration: 60, price: 65 },
+      { id: "f-coupe", name: "Coupe & brushing", duration: 60, price: 48, includes: "Diagnostic, shampoing soin, coupe, brushing et conseils de coiffage à la maison." },
+      { id: "f-brushing", name: "Brushing seul", duration: 30, price: 28, includes: "Shampoing, soin démêlant et brushing lisse ou wavy." },
+      { id: "f-chignon", name: "Chignon d'événement", duration: 60, price: 65, includes: "Essai photo envoyé la veille, chignon ou attache sur mesure, fixation longue tenue.", note: "Mariage & soirée" },
     ],
   },
   {
@@ -139,9 +140,9 @@ export const categories: ServiceCategory[] = [
     intro: "Coupes nettes aux ciseaux ou à la tondeuse, barbe taillée au rasoir.",
     photo: "coupeHomme",
     services: [
-      { id: "h-coupe", name: "Coupe homme", duration: 30, price: 26 },
-      { id: "h-barbe", name: "Coupe + taille de barbe", duration: 45, price: 36 },
-      { id: "h-enfant", name: "Coupe enfant (−12 ans)", duration: 30, price: 18 },
+      { id: "h-coupe", name: "Coupe homme", duration: 30, price: 26, includes: "Shampoing, coupe ciseaux ou tondeuse, coiffage et contours nets." },
+      { id: "h-barbe", name: "Coupe & barbe au rasoir", duration: 45, price: 36, includes: "Coupe, taille de barbe, serviette chaude et rasage des contours au rasoir droit." },
+      { id: "h-enfant", name: "Coupe enfant (−12 ans)", duration: 30, price: 18, includes: "Coupe tranquille, sans chichi, avec le temps qu'il faut." },
     ],
   },
   {
@@ -150,9 +151,9 @@ export const categories: ServiceCategory[] = [
     intro: "Des couleurs naturelles et lumineuses, avec un diagnostic à chaque visite.",
     photo: "couleur",
     services: [
-      { id: "c-racines", name: "Couleur racines", duration: 75, price: 52 },
-      { id: "c-balayage", name: "Balayage naturel", duration: 150, price: 110, note: "Diagnostic offert" },
-      { id: "c-gloss", name: "Gloss & patine", duration: 45, price: 35 },
+      { id: "c-racines", name: "Couleur racines", duration: 75, price: 52, includes: "Couleur sans ammoniaque sur les racines, patine, shampoing et séchage." },
+      { id: "c-balayage", name: "Balayage naturel", duration: 150, price: 110, includes: "Diagnostic, balayage à main levée, patine sur mesure, soin et brushing.", note: "Le plus demandé" },
+      { id: "c-gloss", name: "Gloss & patine", duration: 45, price: 35, includes: "Raviver un blond ou une couleur ternie, brillance immédiate." },
     ],
   },
   {
@@ -161,26 +162,81 @@ export const categories: ServiceCategory[] = [
     intro: "Des rituels pour réparer, nourrir et apaiser cheveux et cuir chevelu.",
     photo: "soins",
     services: [
-      { id: "s-profond", name: "Soin profond réparateur", duration: 30, price: 25 },
-      { id: "s-cuir", name: "Rituel cuir chevelu", duration: 30, price: 30 },
+      { id: "s-profond", name: "Soin profond réparateur", duration: 30, price: 25, includes: "Masque adapté à la fibre, temps de pose sous vapeur, massage." },
+      { id: "s-cuir", name: "Rituel cuir chevelu", duration: 30, price: 30, includes: "Gommage doux, massage crânien de 15 minutes, lotion apaisante." },
     ],
   },
 ];
 
 export const allServices = categories.flatMap((c) => c.services);
+export const categoryOf = (serviceId: string) => categories.find((c) => c.services.some((s) => s.id === serviceId));
 
 export const team = [
-  { name: "Clémence", role: "Fondatrice · coupe femme", text: "Douze ans de métier, formée à Paris. Spécialiste des coupes faciles à coiffer au quotidien.", photo: "equipeClemence" as const },
-  { name: "Hugo", role: "Coloriste", text: "Balayages naturels et couleurs végétales. Il ne jure que par le diagnostic avant chaque couleur.", photo: "equipeHugo" as const },
-  { name: "Karim", role: "Barbier", text: "Dégradés nets, tailles de barbe au rasoir et serviette chaude, comme à l'ancienne.", photo: "equipeKarim" as const },
+  {
+    id: "clemence",
+    name: "Clémence",
+    role: "Fondatrice · coupe",
+    level: "Directrice artistique",
+    text: "Douze ans de métier, formée à Paris. Spécialiste des coupes faciles à coiffer au quotidien : elle coupe pour la façon dont vous vivez, pas pour la photo.",
+    signature: "Le carré flou qui se coiffe aux doigts.",
+    photo: "equipeClemence" as const,
+  },
+  {
+    id: "hugo",
+    name: "Hugo",
+    role: "Coloriste",
+    level: "Coloriste expert",
+    text: "Balayages naturels et couleurs végétales. Il ne jure que par le diagnostic avant chaque couleur, et par la lumière du jour pour la juger.",
+    signature: "Le blond « retour de vacances », sans démarcation.",
+    photo: "equipeHugo" as const,
+  },
+  {
+    id: "karim",
+    name: "Karim",
+    role: "Barbier",
+    level: "Maître barbier",
+    text: "Dégradés nets, tailles de barbe au rasoir et serviette chaude, comme à l'ancienne. Toujours une histoire à raconter pendant le rasage.",
+    signature: "Le dégradé américain, finition au rasoir.",
+    photo: "equipeKarim" as const,
+  },
 ];
 
 // Avis fictifs, pour la démonstration.
 export const reviews = [
-  { name: "Camille R.", text: "Enfin un salon où l'on prend le temps de m'écouter. Mon balayage est exactement ce que je voulais, et il vieillit très bien.", service: "Balayage naturel" },
-  { name: "Julien M.", text: "Karim est un orfèvre de la barbe. Réservation en ligne en 30 secondes, zéro attente sur place.", service: "Coupe + barbe" },
-  { name: "Sophie L.", text: "Ambiance calme, produits qui sentent bon, conseils utiles pour coiffer à la maison. Je ne vais plus ailleurs.", service: "Coupe & brushing" },
+  { name: "Camille R.", text: "Enfin un salon où l'on prend le temps de m'écouter. Mon balayage vieillit magnifiquement.", service: "Balayage naturel · avec Hugo" },
+  { name: "Julien M.", text: "Karim est un orfèvre de la barbe. Réservé en trente secondes, zéro attente sur place.", service: "Coupe & barbe · avec Karim" },
+  { name: "Sophie L.", text: "Je ressors avec une coupe que je sais enfin coiffer seule. Je ne vais plus ailleurs.", service: "Coupe & brushing · avec Clémence" },
 ];
+
+// Diagnostic : 3 questions, une recommandation.
+export const quiz = [
+  {
+    q: "Vous venez pour…",
+    options: [
+      { id: "changer", label: "Changer de tête" },
+      { id: "entretenir", label: "Entretenir ma coupe" },
+      { id: "couleur", label: "De la couleur" },
+      { id: "barbe", label: "La barbe" },
+    ],
+  },
+  {
+    q: "Vos cheveux sont plutôt…",
+    options: [
+      { id: "fins", label: "Fins" },
+      { id: "epais", label: "Épais" },
+      { id: "boucles", label: "Bouclés" },
+      { id: "abimes", label: "Abîmés" },
+    ],
+  },
+  {
+    q: "Le matin, vous y passez…",
+    options: [
+      { id: "2", label: "2 minutes" },
+      { id: "10", label: "10 minutes" },
+      { id: "20", label: "J'aime coiffer" },
+    ],
+  },
+] as const;
 
 // 0 = dimanche … 6 = samedi. null = fermé.
 export const openingHours: { day: string; dow: number; hours: [string, string] | null }[] = [

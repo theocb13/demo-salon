@@ -1,101 +1,133 @@
 @import "tailwindcss";
 
+/* Maison Sève — direction « magazine de mode » : papier os, noir d'encre, un seul accent vermillon. */
 @theme {
-  --color-cream: #f7f3ee;
-  --color-sand: #ece4d9;
-  --color-ink: #1c1a17;
-  --color-muted: #5c554d;
-  --color-clay: #9a4a2e;
-  --color-clay-dark: #7d3a23;
-  --color-sage: #4f5f4e;
+  --color-bone: #efebe4;
+  --color-paper: #f8f6f1;
+  --color-jet: #121110;
+  --color-graphite: #57534e;
+  --color-vermillon: #c8381a;
+  --color-vermillon-dark: #a42c12;
+  --color-blush: #f3c7b5;
 }
 
 @theme inline {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bodoni), "Didot", "Bodoni 72", Georgia, serif;
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 4.5rem;
 }
 
 body {
-  background: var(--color-cream);
-  color: var(--color-ink);
-  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  background: var(--color-bone);
+  color: var(--color-jet);
+  font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  font-feature-settings: "ss01";
 }
 
 ::selection {
-  background: var(--color-clay);
-  color: #fff;
+  background: var(--color-jet);
+  color: var(--color-bone);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-clay);
+  outline: 2px solid var(--color-vermillon);
   outline-offset: 3px;
-  border-radius: 6px;
 }
 
-/* Titre de section : petit trait + libellé */
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.75rem;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
+/* Grand titre Bodoni : contraste fort, interlignage serré */
+.display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 0.92;
+}
+
+/* Petites capitales espacées, façon légende de magazine */
+.kicker {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
 }
-.eyebrow::before {
-  content: "";
-  width: 2rem;
-  height: 1px;
-  background: currentColor;
+
+/* Filet fin */
+.rule {
+  border-color: color-mix(in oklab, currentColor 18%, transparent);
 }
 
-/* Bandeau qui défile */
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
+/* Lien souligné qui se trace au survol */
+.ulink {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  transition: background-size 0.4s cubic-bezier(0.7, 0, 0.2, 1);
 }
-.marquee {
-  animation: marquee 40s linear infinite;
+.ulink:hover {
+  background-size: 0 1px;
+  background-position: 100% 100%;
 }
 
-/* Apparition douce au défilement (navigateurs compatibles uniquement) */
+/* Défilement horizontal du lookbook */
+.snap-x-strip {
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+}
+.snap-x-strip::-webkit-scrollbar {
+  display: none;
+}
+
+/* Apparition au défilement, sans JavaScript */
 @supports (animation-timeline: view()) {
   @keyframes reveal {
     from {
       opacity: 0;
-      transform: translateY(2rem);
+      transform: translateY(1.5rem);
     }
   }
   .reveal {
     animation: reveal linear both;
     animation-timeline: view();
-    animation-range: entry 0% entry 40%;
+    animation-range: entry 0% entry 35%;
+  }
+  /* Le portrait du héros se décale légèrement au défilement */
+  @keyframes drift {
+    to {
+      transform: translateY(-6%);
+    }
+  }
+  .drift {
+    animation: drift linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 100vh;
   }
 }
 
-/* Entrée du héros */
-@keyframes rise {
+/* Entrée du héros, ligne par ligne */
+@keyframes line-in {
+  from {
+    transform: translateY(105%);
+  }
+}
+.line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+.line > span {
+  display: block;
+  animation: line-in 1s cubic-bezier(0.2, 0.7, 0.1, 1) both;
+}
+
+@keyframes fade-in {
   from {
     opacity: 0;
-    transform: translateY(1rem);
   }
 }
-.rise {
-  animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-}
-
-/* Points de conduite des listes de prix */
-.leader {
-  flex: 1;
-  min-width: 1rem;
-  border-bottom: 1px dotted color-mix(in oklab, currentColor 35%, transparent);
-  transform: translateY(-0.3rem);
+.fade-in {
+  animation: fade-in 1.2s ease both;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -3,22 +3,22 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { photos, salon } from "@/lib/data";
 
-// Polices auto-hébergées et préchargées, avec une police de secours aux mêmes dimensions (pas de décalage au chargement).
-const inter = localFont({
-  src: "../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
-  variable: "--font-inter",
-  weight: "100 900",
+// Polices auto-hébergées et préchargées : Bodoni Moda (titres, contraste « magazine ») et Manrope (texte).
+const manrope = localFont({
+  src: "../../node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2",
+  variable: "--font-manrope",
+  weight: "200 800",
   display: "swap",
 });
-const fraunces = localFont({
+const bodoni = localFont({
   src: [
-    { path: "../../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2", style: "normal" },
-    { path: "../../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-wght-italic.woff2", style: "italic" },
+    { path: "../../node_modules/@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-standard-normal.woff2", style: "normal" },
+    { path: "../../node_modules/@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-standard-italic.woff2", style: "italic" },
   ],
-  variable: "--font-fraunces",
-  weight: "100 900",
+  variable: "--font-bodoni",
+  weight: "400 900",
   display: "swap",
-  fallback: ["Georgia", "serif"],
+  fallback: ["Didot", "Georgia", "serif"],
 });
 
 const title = "Maison Sève — Salon de coiffure à Toulon (site de démonstration)";
@@ -47,12 +47,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#1c1a17",
+  themeColor: "#efebe4",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="fr" className={`${inter.variable} ${fraunces.variable} antialiased`}>
+    <html lang="fr" className={`${manrope.variable} ${bodoni.variable} antialiased`}>
       <body className="min-h-screen">{children}</body>
     </html>
   );

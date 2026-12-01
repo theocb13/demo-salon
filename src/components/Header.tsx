@@ -4,22 +4,16 @@ import { useEffect, useState } from "react";
 import { salon } from "@/lib/data";
 
 const links = [
-  { href: "#prestations", label: "Prestations" },
-  { href: "#equipe", label: "L'équipe" },
-  { href: "#avis", label: "Avis" },
-  { href: "#infos", label: "Accès & horaires" },
+  { href: "#rituels", n: "01", label: "Rituels & tarifs" },
+  { href: "#diagnostic", n: "02", label: "Diagnostic" },
+  { href: "#lookbook", n: "03", label: "Lookbook" },
+  { href: "#equipe", n: "04", label: "L'équipe" },
+  { href: "#reserver", n: "05", label: "Réserver" },
+  { href: "#infos", n: "06", label: "Venir au salon" },
 ];
 
 export default function Header() {
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -28,79 +22,58 @@ export default function Header() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
-  const solid = scrolled || open;
-
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-40 transition-[background-color,box-shadow,color] duration-300 ${
-        solid ? "bg-cream/95 text-ink shadow-[0_1px_0_rgb(28_26_23/0.08)] backdrop-blur" : "bg-transparent text-cream"
-      }`}
-    >
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 md:px-8">
-        <a href="#top" className="flex items-center gap-3" aria-label={`${salon.name}, retour en haut de page`}>
-          <span
-            aria-hidden="true"
-            className={`flex h-10 w-10 items-center justify-center rounded-full border font-display text-lg italic transition-colors ${
-              solid ? "border-ink/20" : "border-cream/40"
-            }`}
-          >
-            S
+    <header className="fixed inset-x-0 top-0 z-40 border-b border-jet/10 bg-bone/90 backdrop-blur-md">
+      <div className="mx-auto grid h-16 max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center gap-4 px-4 md:px-8">
+        <button
+          type="button"
+          className="kicker flex min-h-11 items-center gap-3 justify-self-start"
+          aria-expanded={open}
+          aria-controls="sommaire"
+          onClick={() => setOpen((v) => !v)}
+        >
+          <span aria-hidden="true" className="relative block h-3 w-6">
+            <span className={`absolute left-0 h-px w-6 bg-current transition-transform duration-300 ${open ? "top-1.5 rotate-45" : "top-0"}`} />
+            <span className={`absolute left-0 h-px bg-current transition-all duration-300 ${open ? "top-1.5 w-6 -rotate-45" : "top-3 w-4"}`} />
           </span>
-          <span className="flex flex-col leading-none">
-            <span className="font-display text-xl font-semibold tracking-tight md:text-2xl">{salon.name}</span>
-            <span className={`mt-1 text-[11px] tracking-[0.2em] uppercase ${solid ? "text-muted" : "text-cream/80"}`}>
-              Coiffure · {salon.city}
-            </span>
+          <span className="sr-only sm:not-sr-only">{open ? "Fermer" : "Sommaire"}</span>
+        </button>
+
+        <a href="#top" className="text-center leading-none" aria-label={`${salon.name}, retour en haut de page`}>
+          <span className="display block text-[1.45rem] tracking-[-0.02em] whitespace-nowrap md:text-[2rem]">
+            Maison <em>Sève</em>
           </span>
         </a>
 
-        <nav aria-label="Navigation principale" className="hidden items-center gap-8 text-[15px] font-medium lg:flex">
-          {links.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              className="relative py-1 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform hover:after:scale-x-100"
-            >
-              {l.label}
-            </a>
-          ))}
-          <a href="#reserver" className={`rounded-full px-5 py-3 transition-colors ${solid ? "bg-ink text-cream hover:bg-clay" : "bg-cream text-ink hover:bg-sand"}`}>
+        <div className="flex items-center justify-self-end gap-6">
+          <a href={salon.phoneHref} className="kicker ulink hidden lg:inline">{salon.phone}</a>
+          <a href="#reserver" className="kicker inline-flex min-h-11 items-center bg-jet px-4 text-bone transition-colors hover:bg-vermillon md:px-6">
             Réserver
           </a>
-        </nav>
-
-        <button
-          type="button"
-          className={`flex h-11 w-11 items-center justify-center rounded-full border lg:hidden ${solid ? "border-ink/15" : "border-cream/40"}`}
-          aria-expanded={open}
-          aria-controls="menu-mobile"
-          aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
-          onClick={() => setOpen((v) => !v)}
-        >
-          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-            {open ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 8h16M4 16h16" />}
-          </svg>
-        </button>
+        </div>
       </div>
 
       {open && (
-        <nav id="menu-mobile" aria-label="Navigation mobile" className="h-[calc(100dvh-4.5rem)] overflow-y-auto bg-cream px-5 pt-4 pb-10 lg:hidden">
-          <ul className="flex flex-col border-t border-ink/10">
-            {links.map((l, i) => (
-              <li key={l.href} className="rise border-b border-ink/10" style={{ animationDelay: `${i * 50}ms` }}>
-                <a href={l.href} onClick={() => setOpen(false)} className="flex items-center justify-between py-5 font-display text-3xl">
-                  {l.label}
-                  <span aria-hidden="true" className="text-xl text-clay">→</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-          <a href="#reserver" onClick={() => setOpen(false)} className="mt-8 block rounded-full bg-clay px-5 py-4 text-center text-lg font-semibold text-white">
-            Réserver en ligne
-          </a>
-          <div className="mt-8 flex flex-col gap-1 text-muted">
-            <a href={salon.phoneHref} className="text-lg font-semibold text-ink">{salon.phone}</a>
-            <span>{salon.address}</span>
+        <nav id="sommaire" aria-label="Sommaire" className="fade-in h-[calc(100dvh-4rem)] overflow-y-auto border-t border-jet/10 bg-bone">
+          <div className="mx-auto grid max-w-[1440px] gap-10 px-4 py-8 md:grid-cols-[1fr_2fr] md:px-8 md:py-14">
+            <div className="flex flex-col gap-3 text-graphite">
+              <p className="kicker text-jet">N°07 · Saison automne-hiver</p>
+              <p className="max-w-xs">Coiffure, couleur & barbe au cœur de {salon.city}. Diagnostic offert à chaque visite.</p>
+              <a href={salon.phoneHref} className="mt-4 text-lg font-semibold text-jet">{salon.phone}</a>
+              <span>{salon.address}</span>
+            </div>
+            <ol className="border-t border-jet">
+              {links.map((l, i) => (
+                <li key={l.href} className="line border-b border-jet/15">
+                  <span style={{ animationDelay: `${i * 45}ms` }}>
+                    <a href={l.href} onClick={() => setOpen(false)} className="group flex items-baseline gap-5 py-4 md:py-5">
+                      <span className="kicker w-8 text-graphite">{l.n}</span>
+                      <span className="display text-4xl transition-[font-style,color] group-hover:text-vermillon group-hover:italic md:text-6xl">{l.label}</span>
+                    </a>
+                  </span>
+                </li>
+              ))}
+            </ol>
           </div>
         </nav>
       )}
